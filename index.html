@@ -1,426 +1,644 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lezat Rasa - Restoran Premium</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <!-- Font Awesome untuk Ikon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>The Mafe Coffee Corner • Bojanegara</title>
+  <!-- SEO Lokal -->
+  <meta name="description" content="Kafe di Purbalingga, Kopi Bojanegara, Tempat Nongkrong Padamara. The Mafe Coffee Corner — rustic & cozy di Dusun 3 Bojanegara.">
+  <meta name="keywords" content="kafe purbalingga, kopi bojanegara, nongkrong padamara, tempat santai purbalingga, the mafe">
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: #F5F5DC; /* cream/beige sekunder */
+      color: #2c2c2c;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      color: #4B3621; /* coffee brown */
+    }
+
+    /* container */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* header / navbar */
+    header {
+      background-color: #F5F5DC;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 2px solid rgba(75, 54, 33, 0.1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #4B3621;
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: #E2725B; /* terracotta accent */
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: #4B3621;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    .nav-menu a:hover {
+      color: #E2725B;
+    }
+
+    /* tombol WA melayang (floating) */
+    .floating-wa {
+      position: fixed;
+      bottom: 30px;
+      right: 20px;
+      background-color: #25D366;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      z-index: 99;
+      transition: transform 0.2s;
+      text-decoration: none;
+    }
+    .floating-wa:hover {
+      transform: scale(1.08);
+      background-color: #20b859;
+    }
+
+    /* button style */
+    .btn {
+      display: inline-block;
+      background-color: #E2725B;
+      color: white;
+      font-weight: 600;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: 0.25s;
+      border: none;
+      cursor: pointer;
+      font-family: 'Lato', sans-serif;
+      box-shadow: 0 4px 8px rgba(226,114,91,0.3);
+    }
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid #E2725B;
+      color: #E2725B;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background-color: #E2725B;
+      color: white;
+    }
+    .btn:hover {
+      background-color: #c45a44;
+      box-shadow: 0 8px 14px rgba(226,114,91,0.4);
+    }
+
+    /* hero */
+    .hero {
+      min-height: 85vh;
+      background: linear-gradient( rgba(75, 54, 33, 0.4), rgba(75, 54, 33, 0.4) ), url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=2069&auto=format&fit=crop') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: rgba(245, 245, 220, 0.15);
+      backdrop-filter: blur(3px);
+      padding: 2.5rem;
+      border-radius: 24px;
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      color: #F5F5DC;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+      line-height: 1.2;
+    }
+    .hero-content p {
+      font-size: 1.4rem;
+      margin: 1.5rem 0;
+      font-weight: 300;
+      color: #fff;
+      text-shadow: 1px 1px 4px #3b2b1c;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* section style */
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid rgba(75,54,33,0.08);
+    }
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      width: 80px;
+      height: 3px;
+      background: #E2725B;
+      display: block;
+      margin: 0.8rem auto 0;
+      border-radius: 6px;
+    }
+
+    /* about */
+    .about-text {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #fff6ea;
+      padding: 2.5rem;
+      border-radius: 30px;
+      box-shadow: 0 12px 24px -12px rgba(75,54,33,0.2);
+      font-size: 1.2rem;
+      text-align: center;
+      border: 1px solid #ede8d5;
+    }
+
+    /* menu highlight */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .menu-card {
+      background: white;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px -16px #4B3621;
+      transition: transform 0.2s;
+      text-align: center;
+      padding-bottom: 1rem;
+      border: 1px solid #f0e5d2;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+    }
+    .menu-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .menu-card h4 {
+      margin: 0.8rem 0 0.3rem;
+      color: #4B3621;
+    }
+    .menu-card p {
+      font-weight: 300;
+      color: #5e4b38;
+    }
+
+    .more-menu {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    /* gallery grid 3x3 DENGAN TEKS DI BAWAH FOTO */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
     
-    <style>
-        /* --- CSS VARIABLES & RESET --- */
-        :root {
-            --primary-color: #d35400; /* Warna Oranye Makanan */
-            --dark-color: #2c3e50;
-            --light-color: #f4f4f4;
-            --text-color: #333;
-            --font-heading: 'Playfair Display', serif;
-            --font-body: 'Poppins', sans-serif;
-        }
+    .gallery-item {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(75,54,33,0.15);
+      transition: transform 0.2s;
+      background-color: white;
+    }
+    
+    .gallery-item:hover {
+      transform: translateY(-5px);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .gallery-caption {
+      padding: 1rem;
+      text-align: center;
+      background-color: white;
+      font-family: 'Playfair Display', serif;
+      color: #4B3621;
+      font-weight: 500;
+      border-top: 2px solid #E2725B;
+    }
+    
+    .gallery-caption p {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      color: #6b5843;
+      margin-top: 0.3rem;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    /* lokasi & kontak */
+    .location-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .map-container {
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 16px 30px -12px #4B3621;
+      height: 300px;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .info-detail {
+      background: #fffaf2;
+      padding: 2rem;
+      border-radius: 32px;
+      box-shadow: 0 12px 24px -16px #4B3621;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .info-item i {
+      font-size: 1.8rem;
+      color: #E2725B;
+      width: 40px;
+    }
+    .jam-operasional {
+      font-weight: 600;
+      color: #4B3621;
+      margin: 0.5rem 0;
+    }
 
-        body {
-            font-family: var(--font-body);
-            line-height: 1.6;
-            color: var(--text-color);
-        }
+    /* footer */
+    footer {
+      background-color: #4B3621;
+      color: #F5F5DC;
+      text-align: center;
+      padding: 2rem 0;
+    }
+    .social-links {
+      margin-top: 1rem;
+      font-size: 2rem;
+    }
+    .social-links a {
+      color: #F5F5DC;
+      margin: 0 0.8rem;
+      transition: 0.2s;
+    }
+    .social-links a:hover {
+      color: #E2725B;
+    }
 
-        a { text-decoration: none; color: inherit; }
-        ul { list-style: none; }
+    /* mobile */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .nav-menu {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero-content h1 {
+        font-size: 2.3rem;
+      }
+      .hero-content p {
+        font-size: 1.2rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .location-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
 
-        /* --- NAVIGATION --- */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 5%;
-            background: #fff;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo {
-            font-family: var(--font-heading);
-            font-size: 1.8rem;
-            color: var(--primary-color);
-            font-weight: bold;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-color);
-        }
-
-        .btn-reserve {
-            background: var(--primary-color);
-            color: #fff;
-            padding: 0.5rem 1.5rem;
-            border-radius: 5px;
-            transition: background 0.3s;
-        }
-
-        .btn-reserve:hover {
-            background: #a04000;
-            color: #fff;
-        }
-
-        /* --- HERO SECTION --- */
-        .hero {
-            height: 90vh;
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: #fff;
-            padding: 0 20px;
-        }
-
-        .hero h1 {
-            font-family: var(--font-heading);
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            max-width: 600px;
-        }
-
-        .btn-hero {
-            padding: 1rem 2.5rem;
-            background: var(--primary-color);
-            color: #fff;
-            font-size: 1.1rem;
-            border-radius: 50px;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
-
-        .btn-hero:hover {
-            transform: scale(1.05);
-        }
-
-        /* --- ABOUT SECTION --- */
-        .section {
-            padding: 5rem 10%;
-        }
-
-        .about {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-img img {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
-        .section-title {
-            font-family: var(--font-heading);
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--dark-color);
-        }
-
-        /* --- MENU SECTION --- */
-        .menu {
-            background: var(--light-color);
-            text-align: center;
-        }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .menu-item {
-            background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-
-        .menu-item:hover {
-            transform: translateY(-5px);
-        }
-
-        .menu-item img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .menu-info {
-            padding: 1.5rem;
-        }
-
-        .menu-info h3 {
-            margin-bottom: 0.5rem;
-            color: var(--dark-color);
-        }
-
-        .price {
-            color: var(--primary-color);
-            font-weight: bold;
-            font-size: 1.2rem;
-            display: block;
-            margin-top: 0.5rem;
-        }
-
-        /* --- RESERVATION FORM --- */
-        .reservation {
-            background: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
-            position: relative;
-        }
-
-        .reservation::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.7);
-        }
-
-        .form-container {
-            position: relative;
-            background: #fff;
-            padding: 3rem;
-            border-radius: 10px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 0.8rem;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-family: var(--font-body);
-        }
-
-        .btn-submit {
-            width: 100%;
-            padding: 1rem;
-            background: var(--primary-color);
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-
-        /* --- FOOTER --- */
-        footer {
-            background: var(--dark-color);
-            color: #fff;
-            padding: 3rem 10%;
-            text-align: center;
-        }
-
-        .social-icons {
-            margin: 1.5rem 0;
-        }
-
-        .social-icons a {
-            color: #fff;
-            font-size: 1.5rem;
-            margin: 0 10px;
-            transition: color 0.3s;
-        }
-
-        .social-icons a:hover {
-            color: var(--primary-color);
-        }
-
-        /* --- RESPONSIVE --- */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none; /* Sederhana: sembunyikan menu di HP untuk demo ini */
-            }
-            
-            .hero h1 { font-size: 2.5rem; }
-            
-            .about {
-                grid-template-columns: 1fr;
-            }
-            
-            .about-img { order: -1; } /* Gambar di atas teks di HP */
-        }
-    </style>
+    /* utility */
+    .text-center {
+      text-align: center;
+    }
+    .mt-2 { margin-top: 2rem; }
+    .mb-1 { margin-bottom: 1rem; }
+    
+    /* CATATAN: TEMPAT MUDAH MENGGANTI FOTO */
+    /* Cari bagian <!-- GALLERY SECTION --> di bawah untuk mengganti foto dan teks */
+  </style>
 </head>
 <body>
+  <!-- FLOATING WA (selalu muncul) -->
+  <a href="https://wa.me/62895329251415?text=Halo%20The%20Mafe%2C%20saya%20mau%20tanya%20info..." class="floating-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
 
-    <!-- NAVBAR -->
-    <nav>
-        <div class="logo">Lezat Rasa.</div>
-        <ul class="nav-links">
-            <li><a href="#home">Beranda</a></li>
-            <li><a href="#about">Tentang Kami</a></li>
-            <li><a href="#menu">Menu</a></li>
-            <li><a href="#contact">Kontak</a></li>
-        </ul>
-        <a href="#reservation" class="btn-reserve">Pesan Meja</a>
-    </nav>
+  <!-- HEADER (navigasi) -->
+  <header>
+    <div class="container navbar">
+      <div class="logo">The Mafe<span>.</span></div>
+      <nav class="nav-menu">
+        <a href="#">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#menu">Menu</a>
+        <a href="#lokasi">Lokasi</a>
+        <a href="#kontak">Kontak</a>
+        <!-- tombol WA di header (opsional) bisa juga desktop -->
+        <a href="https://wa.me/62895329251415?text=Halo%20The%20Mafe%2C%20saya%20mau%20tanya%20info..." target="_blank" class="btn" style="padding: 0.5rem 1.2rem;">Pesan WA</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-        <h1>Rasa Autentik, Kenangan Abadi</h1>
-        <p>Nikmati hidangan terbaik dengan bahan-bahan segar pilihan langsung dari petani lokal.</p>
-        <button class="btn-hero" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">Lihat Menu Kami</button>
-    </section>
+  <!-- HERO SECTION -->
+  <section class="hero" id="beranda">
+    <div class="hero-content">
+      <h1>Nongkrong Santai di Jantung Purbalingga</h1>
+      <p>The Mafe Coffee Corner: Tempat terbaik untuk melepas penat di Dusun 3, Bojanegara.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn">Lihat Menu Kami</a>
+        <a href="#lokasi" class="btn btn-outline">Lihat Lokasi</a>
+      </div>
+    </div>
+  </section>
 
-    <!-- ABOUT SECTION -->
-    <section class="section about" id="about">
-        <div class="about-text">
-            <h2 class="section-title">Cerita Kami</h2>
-            <p>Didirikan pada tahun 2010, Lezat Rasa hadir untuk menyajikan perpaduan rasa tradisional dan modern. Kami percaya bahwa makanan bukan hanya soal rasa, tapi juga tentang cerita di baliknya.</p>
-            <br>
-            <p>Koki kami menggunakan resep warisan keluarga yang telah dimodernisasi dengan teknik memasak kontemporer untuk menciptakan pengalaman kuliner yang tak terlupakan.</p>
+  <!-- TENTANG KAMI -->
+  <section id="tentang">
+    <div class="container">
+      <h2 class="section-title">Kenapa The Mafe?</h2>
+      <div class="about-text">
+        <p style="font-size: 1.3rem; font-family: 'Playfair Display'; margin-bottom: 1rem;">🌿 Hangat, Homey, & di Bojanegara</p>
+        <p>Terletak strategis di <strong>Dusun 3, Bojanegara, Padamara</strong>, The Mafe hadir sebagai 'Coffee Corner' bagi warga Purbalingga dan sekitarnya. Kami menyajikan kopi pilihan dengan suasana yang homey, cocok untuk nongkrong santai, diskusi, atau sekadar bekerja sambil menikmati kopi.</p>
+        <p class="mt-2"><i>“Rasakan hangatnya kopi, rasakan hangatnya keramahan.”</i></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU FAVORIT -->
+  <section id="menu">
+    <div class="container">
+      <h2 class="section-title">Menu Favorit</h2>
+      <div class="menu-grid">
+        <!-- card 1 -->
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&auto=format" alt="Kopi Susu Mafe" loading="lazy">
+          <h4>Kopi Susu Mafe</h4>
+          <p>Signature · creamy</p>
         </div>
-        <div class="about-img">
-            <img src="https://images.unsplash.com/photo-1550966871-3ed3c47e2ce2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Interior Restoran">
+        <!-- card 2 -->
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400&auto=format" alt="Americano" loading="lazy">
+          <h4>Americano / Latte</h4>
+          <p>classic espresso</p>
         </div>
-    </section>
+        <!-- card 3 -->
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1558857563-b0e3f1b4c3a8?w=400&auto=format" alt="Teh Tarik / Matcha" loading="lazy">
+          <h4>Teh Tarik / Matcha</h4>
+          <p>manis creamy</p>
+        </div>
+        <!-- card 4 -->
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1611294444116-9780b5fc20c2?w=400&auto=format" alt="Pisang Goreng" loading="lazy">
+          <h4>Pisang Goreng</h4>
+          <p>+ coklat keju</p>
+        </div>
+        <!-- card 5 -->
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1585478259715-87653f8a4410?w=400&auto=format" alt="Roti Bakar" loading="lazy">
+          <h4>Roti Bakar</h4>
+          <p>stroberi / coklat</p>
+        </div>
+        <!-- card 6 -->
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1621447504864-d8686e12698c?w=400&auto=format" alt="Keripik Singkong" loading="lazy">
+          <h4>Keripik Singkong</h4>
+          <p>pedas manis</p>
+        </div>
+      </div>
+      <div class="more-menu">
+        <a href="#" class="btn" style="background-color: #4B3621;">📄 Lihat Menu Lengkap (PDF)</a>
+        <p class="mt-2" style="font-style: italic;">*menu bisa berubah, tanya via WA untuk ketersediaan</p>
+      </div>
+    </div>
+  </section>
 
-    <!-- MENU SECTION -->
-    <section class="section menu" id="menu">
-        <h2 class="section-title">Menu Favorit</h2>
-        <p>Pilihan hidangan terbaik yang paling sering dipesan pelanggan.</p>
+  <!-- GALLERY SECTION - DENGAN TEKS DI BAWAH FOTO -->
+  <!-- ====== MUDAH MENGGANTI FOTO ====== -->
+  <!-- Cukup ganti URL gambar di src="..." dan teks di <h4> serta <p> -->
+  <section id="galeri">
+    <div class="container">
+      <h2 class="section-title">Suasana The Mafe</h2>
+      <div class="gallery-grid">
         
-        <div class="menu-grid">
-            <!-- Item 1 -->
-            <div class="menu-item">
-                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Salad">
-                <div class="menu-info">
-                    <h3>Green Garden Salad</h3>
-                    <p>Sayuran segar dengan dressing lemon vinaigrette.</p>
-                    <span class="price">Rp 45.000</span>
-                </div>
-            </div>
-            <!-- Item 2 -->
-            <div class="menu-item">
-                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Burger">
-                <div class="menu-info">
-                    <h3>Classic Beef Burger</h3>
-                    <p>Daging sapi wagyu dengan keju cheddar lumer.</p>
-                    <span class="price">Rp 85.000</span>
-                </div>
-            </div>
-            <!-- Item 3 -->
-            <div class="menu-item">
-                <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Pasta">
-                <div class="menu-info">
-                    <h3>Seafood Pasta</h3>
-                    <p>Spaghetti dengan udang, kerang, dan saus krim.</p>
-                    <span class="price">Rp 95.000</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- RESERVATION SECTION -->
-    <section class="section reservation" id="reservation">
-        <div class="form-container">
-            <h2 class="section-title" style="text-align: center;">Reservasi Meja</h2>
-            <form id="bookingForm">
-                <div class="form-group">
-                    <label>Nama Lengkap</label>
-                    <input type="text" placeholder="Masukkan nama Anda" required>
-                </div>
-                <div class="form-group">
-                    <label>Tanggal & Waktu</label>
-                    <input type="datetime-local" required>
-                </div>
-                <div class="form-group">
-                    <label>Jumlah Orang</label>
-                    <select>
-                        <option>2 Orang</option>
-                        <option>3 Orang</option>
-                        <option>4 Orang</option>
-                        <option>5+ Orang</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn-submit">Konfirmasi Reservasi</button>
-            </form>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer id="contact">
-        <h3>Lezat Rasa</h3>
-        <p>Jl. Makanan Enak No. 123, Jakarta Selatan</p>
-        <p>Buka Setiap Hari: 10.00 - 22.00 WIB</p>
-        
-        <div class="social-icons">
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-facebook"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
+        <!-- Gallery Item 1 - Interior cozy -->
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&auto=format" alt="Interior cozy" loading="lazy">
+          <div class="gallery-caption">
+            <h4>Sudut Nyaman</h4>
+            <p>Area indoor dengan sentuhan rustic</p>
+          </div>
         </div>
         
-        <p>&copy; 2023 Lezat Rasa. All Rights Reserved.</p>
-    </footer>
+        <!-- Gallery Item 2 - Barista menyeduh -->
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&auto=format" alt="Barista menyeduh" loading="lazy">
+          <div class="gallery-caption">
+            <h4>Barista Handal</h4>
+            <p>Menyeduh dengan penuh cinta</p>
+          </div>
+        </div>
+        
+        <!-- Gallery Item 3 - Pelanggan santai -->
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&auto=format" alt="Pelanggan santai" loading="lazy">
+          <div class="gallery-caption">
+            <h4>Momen Bersama</h4>
+            <p>Santai bareng teman atau sendiri</p>
+          </div>
+        </div>
+        
+        <!-- Gallery Item 4 - Secangkir kopi -->
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&auto=format" alt="Secangkir kopi" loading="lazy">
+          <div class="gallery-caption">
+            <h4>Kopi Pilihan</h4>
+            <p>Dari biji terbaik untukmu</p>
+          </div>
+        </div>
+        
+        <!-- Gallery Item 5 - Meja kayu rustic -->
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1587080413959-06b859fb107d?w=600&auto=format" alt="Meja kayu rustic" loading="lazy">
+          <div class="gallery-caption">
+            <h4>Meja Kayu Hangat</h4>
+            <p>Detail interior yang menenangkan</p>
+          </div>
+        </div>
+        
+        <!-- Gallery Item 6 - Foto makanan pisang -->
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1600093463592-8e9ae4751b5a?w=600&auto=format" alt="Pisang goreng" loading="lazy">
+          <div class="gallery-caption">
+            <h4>Snack Andalan</h4>
+            <p>Pisang goreng crispy + topping</p>
+          </div>
+        </div>
+        
+        <!-- Gallery Item 7 - Kopi latte art -->
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&auto=format" alt="Kopi latte art" loading="lazy">
+          <div class="gallery-caption">
+            <h4>Latte Art</h4>
+            <p>Setiap cangkir adalah seni</p>
+          </div>
+        </div>
+        
+        <!-- Gallery Item 8 - Suasana malam kafe -->
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600&auto=format" alt="Suasana malam" loading="lazy">
+          <div class="gallery-caption">
+            <h4>Malam di The Mafe</h4>
+            <p>Cahaya temaram, obrolan hangat</p>
+          </div>
+        </div>
+        
+        <!-- Gallery Item 9 - Nongkrong bersama -->
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1525610556991-69adf5c00248?w=600&auto=format" alt="Nongkrong bersama" loading="lazy">
+          <div class="gallery-caption">
+            <h4>Berkumpul</h4>
+            <p>Bersama keluarga atau kolega</p>
+          </div>
+        </div>
+        
+      </div>
+      <p class="text-center mt-2" style="color: #4B3621; font-style: italic;">📸 Abadikan momen terbaikmu di The Mafe!</p>
+    </div>
+  </section>
+  <!-- ====== END GALLERY DENGAN TEKS ====== -->
 
-    <!-- JAVASCRIPT -->
-    <script>
-        // Script sederhana untuk menangani submit form
-        document.getElementById('bookingForm').addEventListener('submit', function(e) {
-            e.preventDefault(); // Mencegah reload halaman
-            
-            // Di sini Anda bisa menambahkan logika backend
-            alert("Terima kasih! Permintaan reservasi Anda telah kami terima. Kami akan menghubungi Anda segera.");
-            
-            // Reset form
-            this.reset();
-        });
+  <!-- LOKASI & KONTAK -->
+  <section id="lokasi" style="scroll-margin-top: 2rem;">
+    <div class="container">
+      <h2 class="section-title">Kunjungi Kami</h2>
+      <div class="location-wrapper">
+        <!-- MAPS EMBED (Google Maps) Bojanegara, Purbalingga -->
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126734.73579953372!2d109.25560659260412!3d-7.358109031706259!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f9c99d5dd7d0d%3A0x5027a76e355cd90!2sBojanegara%2C%20Kec.%20Padamara%2C%20Kabupaten%20Purbalingga%2C%20Jawa%20Tengah!5e0!3m2!1sid!2sid!4v1712109999999!5m2!1sid!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <!-- info kontak -->
+        <div class="info-detail" id="kontak">
+          <h3 style="color: #4B3621;">📍 Alamat</h3>
+          <p>Dusun 3, Bojanegara, Kec. Padamara, Kabupaten Purbalingga, Jawa Tengah 53372</p>
+          
+          <div class="info-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <p class="jam-operasional">Jam Operasional:</p>
+              <p>Senin - Minggu <br> 08.00 – 22.00 WIB</p>
+            </div>
+          </div>
 
-        // Smooth scroll untuk link navigasi (opsional jika browser lama)
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
-</body>
-  </html>
+          <div class="info-item">
+            <i class="fab fa-whatsapp" style="color:#25D366;"></i>
+            <div>
+              <a href="https://wa.me/62895329251415?text=Halo%20The%20Mafe%2C%20saya%20mau%20tanya%20info..." target="_blank" style="color:#4B3621; font-weight: bold;">0895-3292-51415</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <i class="fab fa-instagram" style="color:#E4405F;"></i>
+            <div>
+              <a href="https://instagram.com/themapecoffee" target="_blank" style="color:#4B3621; font-weight: bold;">@themapecoffee</a>
+            </div>
+          </div>
+
+          <p class="mt-2" style="font-style: italic; border-top: 1px dashed #E2725B; padding-top: 1rem;">💬 Jangan lewatkan kopi terbaik di Purbalingga. Datang sekarang!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p style="font-size: 1.2rem;">© 2024 The Mafe - Coffee Corner. All rights reserved.</p>
+      <div class="soc
